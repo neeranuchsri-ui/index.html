@@ -65,7 +65,7 @@
         .sop-list li {
             position: relative;
             padding: 8px 10px 8px 38px;
-            border-bottom: 1px border-dashed #eef2f7;
+            border-bottom: 1px dashed #eef2f7;
             font-size: 0.88rem;
             color: #495057;
             line-height: 1.45;
@@ -166,14 +166,15 @@
                                 <h4 class="fw-bold text-dark mb-0"><i class="fa-solid fa-users-gear me-2 text-primary"></i>แผนผังบุคลากร ตารางเวลาปฏิบัติงาน และวันหยุดเวร</h4>
                                 <p class="text-muted small mb-0">แสดงข้อมูลโครงสร้างพนักงานแยกตามแผนก กะงาน และเวรหยุดประจำสัปดาห์ (พฤศจิกายน 2569)</p>
                             </div>
-                            <div class="d-flex gap-2 align-items-center">
-                                <input type="text" id="empSearchInput" class="form-control form-control-sm" placeholder="ค้นหาชื่อ / รหัสพนักงาน..." onkeyup="renderStaffTables()">
-                                <select id="empShiftFilter" class="form-select form-select-sm" onchange="renderStaffTables()">
+                            <div class="d-flex gap-2 align-items-center flex-wrap">
+                                <input type="text" id="empSearchInput" class="form-control form-control-sm" style="width: 200px;" placeholder="ค้นหาชื่อ / รหัสพนักงาน..." onkeyup="renderStaffTables()">
+                                <select id="empShiftFilter" class="form-select form-select-sm" style="width: 140px;" onchange="renderStaffTables()">
                                     <option value="ALL">ทุกกะงาน</option>
                                     <option value="กะ 1">กะ 1 (เช้า)</option>
                                     <option value="กะ 2">กะ 2 (บ่าย)</option>
                                     <option value="กะ 3">กะ 3 (ดึก)</option>
                                 </select>
+                                <button class="btn btn-primary btn-sm px-3 fw-bold text-nowrap" onclick="openStaffModal()"><i class="fa-solid fa-user-plus me-1"></i>เพิ่มบุคลากร</button>
                             </div>
                         </div>
                         <div id="staffTablesContainer"></div>
@@ -188,7 +189,6 @@
                             <p class="text-muted small mb-0">รายละเอียดภาระหน้าที่ความรับผิดชอบหลักของบุคลากรจำแนกตามแผนกงานวิศวกรรม</p>
                         </div>
                         <div class="row g-4">
-                            
                             <!-- 1. บริหารวิศวกรรม & สำนักงาน -->
                             <div class="col-lg-6">
                                 <div class="card sop-card h-100">
@@ -212,7 +212,6 @@
                                     </div>
                                 </div>
                             </div>
-
                             <!-- 2. ช่างเทคนิค High & Low -->
                             <div class="col-lg-6">
                                 <div class="card sop-card h-100">
@@ -236,7 +235,6 @@
                                     </div>
                                 </div>
                             </div>
-
                             <!-- 3. เครื่องทำความเย็น -->
                             <div class="col-lg-6">
                                 <div class="card sop-card h-100">
@@ -260,7 +258,6 @@
                                     </div>
                                 </div>
                             </div>
-
                             <!-- 4. Hot Oil & Boiler -->
                             <div class="col-lg-6">
                                 <div class="card sop-card h-100">
@@ -284,7 +281,6 @@
                                     </div>
                                 </div>
                             </div>
-
                             <!-- 5. ช่างซ่อมบำรุง / เชื่อม / ไฟฟ้า -->
                             <div class="col-lg-6">
                                 <div class="card sop-card h-100">
@@ -294,7 +290,7 @@
                                     </div>
                                     <div class="card-body p-3">
                                         <ul class="sop-list">
-                                            <li><span class="sop-number">1</span>ซ่อมแซม ปปรับแต่ง และสร้างชิ้นส่วนโลหะ สแตนเลส อุปกรณ์เครื่องจักรในไลน์ผลิต</li>
+                                            <li><span class="sop-number">1</span>ซ่อมแซม ปรับแต่ง และสร้างชิ้นส่วนโลหะ สแตนเลส อุปกรณ์เครื่องจักรในไลน์ผลิต</li>
                                             <li><span class="sop-number">2</span>ปฏิบัติงานเชื่อม TIG/MIG/Arc สำหรับโครงสร้าง ท่อน้ำ ไอน้ำ และอุปกรณ์สัมผัสอาหาร</li>
                                             <li><span class="sop-number">3</span>ตรวจเช็คและบำรุงรักษาระบบส่งกำลัง เช่น เกียร์ พูลเลย์ สายพาน และโซ่ลำเลียง</li>
                                             <li><span class="sop-number">4</span>เปลี่ยนซีล ยางกันรั่ว ตลับลูกปืน (Bearing) และอัดจาระบีเครื่องจักรตามแผน PM</li>
@@ -308,7 +304,6 @@
                                     </div>
                                 </div>
                             </div>
-
                             <!-- 6. สโตร์กลางฝ่ายวิศวกรรม -->
                             <div class="col-lg-6">
                                 <div class="card sop-card h-100">
@@ -332,7 +327,6 @@
                                     </div>
                                 </div>
                             </div>
-
                             <!-- 7. เจ้าหน้าที่ธุรการ & อนุรักษ์พลังงาน -->
                             <div class="col-lg-12">
                                 <div class="card sop-card">
@@ -364,7 +358,6 @@
                                     </div>
                                 </div>
                             </div>
-
                         </div>
                     </div>
                 </div>
@@ -377,7 +370,10 @@
                                 <h4 class="fw-bold text-dark mb-0"><i class="fa-solid fa-address-book me-2 text-success"></i>สมุดโทรศัพท์ติดต่อภายใน และรหัสเรียกขาน (Call Sign)</h4>
                                 <p class="text-muted small mb-0">หมายเลขโทรศัพท์ตรงหัวหน้าแผนก/หัวหน้างาน และรหัสวิทยุสื่อสารประจำตำแหน่ง</p>
                             </div>
-                            <input type="text" id="phoneSearchInput" class="form-control form-control-sm" style="max-width:250px;" placeholder="ค้นหาเบอร์ / ชื่อ / แผนก..." onkeyup="filterPhones()">
+                            <div class="d-flex gap-2 align-items-center flex-wrap">
+                                <input type="text" id="phoneSearchInput" class="form-control form-control-sm" style="width: 220px;" placeholder="ค้นหาเบอร์ / ชื่อ / แผนก..." onkeyup="renderPhones()">
+                                <button class="btn btn-success btn-sm px-3 fw-bold text-nowrap" onclick="openPhoneModal()"><i class="fa-solid fa-plus me-1"></i>เพิ่มรายชื่อติดต่อ</button>
+                            </div>
                         </div>
                         <div class="table-responsive">
                             <table class="table table-bordered table-hover align-middle" id="phoneTable">
@@ -388,140 +384,10 @@
                                         <th>ตำแหน่ง</th>
                                         <th>เบอร์โทรศัพท์ติดต่อ</th>
                                         <th>รหัสเรียกขาน (Call Sign)</th>
-                                        <th class="text-center">คัดลอกเบอร์</th>
+                                        <th class="text-center" style="width: 150px;">จัดการ</th>
                                     </tr>
                                 </thead>
-                                <tbody>
-				<tr>
-				    </tr>
-                                        <td class="fw-bold text-primary">บริหารวิศวกรรม</td>
-                                        <td>นายอิงครัตน์ ปิ่นรอด</td>
-                                        <td>ผู้จัดการฝ่ายวิศวกรรม</td>
-                                        <td>065-684-0703</td>
-                                        <td><span class="badge bg-secondary fs-6">Call Sign 942</span></td>
-                                        <td class="text-center"><button class="btn btn-outline-primary btn-sm" onclick="copyToClipboard('0956840703')"><i class="fa-solid fa-copy"></i></button></td>
-                                    </tr>
-                                    <tr>
-                                        <td class="fw-bold text-primary">ช่างเทคนิค (High)</td>
-                                        <td>นายพรไชย มูลเพ็ญ</td>
-                                        <td>หัวหน้าแผนก</td>
-                                        <td>099-681-5394</td>
-                                        <td><span class="badge bg-secondary fs-6">Call Sign 44</span></td>
-                                        <td class="text-center"><button class="btn btn-outline-primary btn-sm" onclick="copyToClipboard('0996815394')"><i class="fa-solid fa-copy"></i></button></td>
-                                    </tr>
-                                    <tr>
-                                        <td class="fw-bold text-primary">ช่างเทคนิค (High)</td>
-                                        <td>นายวีรพล อิ่มชื่น</td>
-                                        <td>หัวหน้าแผนก</td>
-                                        <td>089-222-0632</td>
-                                        <td><span class="badge bg-secondary fs-6">Call Sign 443</span></td>
-                                        <td class="text-center"><button class="btn btn-outline-primary btn-sm" onclick="copyToClipboard('0892220632')"><i class="fa-solid fa-copy"></i></button></td>
-                                    </tr>
-                                    <tr>
-                                        <td class="fw-bold text-primary">ช่างเทคนิค (High)</td>
-                                        <td>นายศุภมงคล ชูนาคา</td>
-                                        <td>หัวหน้างาน</td>
-                                        <td>064-010-8493</td>
-                                        <td><span class="badge bg-secondary fs-6">Call Sign 444</span></td>
-                                        <td class="text-center"><button class="btn btn-outline-primary btn-sm" onclick="copyToClipboard('0640108493')"><i class="fa-solid fa-copy"></i></button></td>
-                                    </tr>
-                                    <tr>
-                                        <td class="fw-bold text-info">ช่างเทคนิค (Low)</td>
-                                        <td>นายพีระพงษ์ จอดนอก</td>
-                                        <td>หัวหน้าแผนก</td>
-                                        <td>086-353-1876</td>
-                                        <td><span class="badge bg-secondary fs-6">Call Sign 435</span></td>
-                                        <td class="text-center"><button class="btn btn-outline-primary btn-sm" onclick="copyToClipboard('0863531876')"><i class="fa-solid fa-copy"></i></button></td>
-                                    </tr>
-                                    <tr>
-                                        <td class="fw-bold text-info">ช่างเทคนิค (Low)</td>
-                                        <td>นายชวลิต ศรสุรินทร์</td>
-                                        <td>หัวหน้าแผนก</td>
-                                        <td>097-984-5791</td>
-                                        <td><span class="badge bg-secondary fs-6">Call Sign 438</span></td>
-                                        <td class="text-center"><button class="btn btn-outline-primary btn-sm" onclick="copyToClipboard('0979845791')"><i class="fa-solid fa-copy"></i></button></td>
-                                    </tr>
-                                    <tr>
-                                        <td class="fw-bold text-info">ช่างเทคนิค (Low)</td>
-                                        <td>นายเกรียงศักดิ์ บุญศรี</td>
-                                        <td>หัวหน้างาน</td>
-                                        <td>093-213-4442</td>
-                                        <td><span class="badge bg-secondary fs-6">Call Sign 436</span></td>
-                                        <td class="text-center"><button class="btn btn-outline-primary btn-sm" onclick="copyToClipboard('0932134442')"><i class="fa-solid fa-copy"></i></button></td>
-                                    </tr>
-                                    <tr>
-                                        <td class="fw-bold text-info">ช่างเทคนิค (Low)</td>
-                                        <td>นายศิริศักดิ์ กองทอง</td>
-                                        <td>หัวหน้างาน</td>
-                                        <td>095-736-6244</td>
-                                        <td><span class="badge bg-secondary fs-6">Call Sign 439</span></td>
-                                        <td class="text-center"><button class="btn btn-outline-primary btn-sm" onclick="copyToClipboard('0957366244')"><i class="fa-solid fa-copy"></i></button></td>
-                                    </tr>
-                                    <tr>
-                                        <td class="fw-bold text-success">เครื่องทำความเย็น</td>
-                                        <td>นายพรชัย โพธิ์จักร</td>
-                                        <td>หัวหน้าแผนก</td>
-                                        <td>085-945-8867</td>
-                                        <td><span class="badge bg-secondary fs-6">Call Sign 45</span></td>
-                                        <td class="text-center"><button class="btn btn-outline-primary btn-sm" onclick="copyToClipboard('0859458867')"><i class="fa-solid fa-copy"></i></button></td>
-                                    </tr>
-                                    <tr>
-                                        <td class="fw-bold text-success">เครื่องทำความเย็น</td>
-                                        <td>นายวุฒินันท์ พลอยวิลัย</td>
-                                        <td>หัวหน้าแผนก</td>
-                                        <td>098-962-9197</td>
-                                        <td><span class="badge bg-secondary fs-6">Call Sign 452</span></td>
-                                        <td class="text-center"><button class="btn btn-outline-primary btn-sm" onclick="copyToClipboard('0989629197')"><i class="fa-solid fa-copy"></i></button></td>
-                                    </tr>
-                                    <tr>
-                                        <td class="fw-bold text-success">เครื่องทำความเย็น</td>
-                                        <td>นายไตรภพ เปรมพงษ์</td>
-                                        <td>หัวหน้างาน</td>
-                                        <td>097-018-6364</td>
-                                        <td><span class="badge bg-secondary fs-6">Call Sign 458</span></td>
-                                        <td class="text-center"><button class="btn btn-outline-primary btn-sm" onclick="copyToClipboard('0970186364')"><i class="fa-solid fa-copy"></i></button></td>
-                                    </tr>
-                                    <tr>
-                                        <td class="fw-bold text-warning">ช่างซ่อมบำรุง</td>
-                                        <td>นายวันชัย จิตร์รักษ์</td>
-                                        <td>หัวหน้างาน (เชื่อม)</td>
-                                        <td>097-947-7662</td>
-                                        <td><span class="badge bg-secondary fs-6">Call Sign 460</span></td>
-                                        <td class="text-center"><button class="btn btn-outline-primary btn-sm" onclick="copyToClipboard('0979477662')"><i class="fa-solid fa-copy"></i></button></td>
-                                    </tr>
-                                    <tr>
-                                        <td class="fw-bold text-warning">ช่างซ่อมบำรุง</td>
-                                        <td>นายสุวิทย์ จันทร์กลม</td>
-                                        <td>หัวหน้าแผนก (ซ่อมบำรุง)</td>
-                                        <td>096-261-4804</td>
-                                        <td><span class="badge bg-secondary fs-6">Call Sign 461</span></td>
-                                        <td class="text-center"><button class="btn btn-outline-primary btn-sm" onclick="copyToClipboard('0962614804')"><i class="fa-solid fa-copy"></i></button></td>
-                                    </tr>
-                                    <tr>
-                                        <td class="fw-bold text-danger">Hot Oil & Boiler</td>
-                                        <td>นายปรุฬห์ แก้วพวง</td>
-                                        <td>หัวหน้าแผนก</td>
-                                        <td>061-383-3304</td>
-                                        <td><span class="badge bg-secondary fs-6">-</span></td>
-                                        <td class="text-center"><button class="btn btn-outline-primary btn-sm" onclick="copyToClipboard('0613833304')"><i class="fa-solid fa-copy"></i></button></td>
-                                    </tr>
-                                    <tr>
-                                        <td class="fw-bold text-danger">Hot Oil & Boiler</td>
-                                        <td>นายสดใส บุญก่อน</td>
-                                        <td>หัวหน้างาน</td>
-                                        <td>093-252-6376</td>
-                                        <td><span class="badge bg-secondary fs-6">-</span></td>
-                                        <td class="text-center"><button class="btn btn-outline-primary btn-sm" onclick="copyToClipboard('0932526376')"><i class="fa-solid fa-copy"></i></button></td>
-                                    </tr>
-                                    <tr>
-                                        <td class="fw-bold text-danger">Hot Oil & Boiler</td>
-                                        <td>นายขจร วงษ์สิงห์</td>
-                                        <td>หัวหน้างาน</td>
-                                        <td>084-641-5316</td>
-                                        <td><span class="badge bg-secondary fs-6">-</span></td>
-                                        <td class="text-center"><button class="btn btn-outline-primary btn-sm" onclick="copyToClipboard('0846415316')"><i class="fa-solid fa-copy"></i></button></td>
-                                    </tr>
-                                </tbody>
+                                <tbody id="phoneTableBody"></tbody>
                             </table>
                         </div>
                     </div>
@@ -639,6 +505,115 @@
         </div>
     </div>
 
+    <!-- Add/Edit Staff Modal -->
+    <div class="modal fade" id="staffModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title fw-bold" id="staffModalTitle"><i class="fa-solid fa-user-plus me-2"></i>เพิ่มข้อมูลบุคลากร</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="staffForm" onsubmit="saveStaff(event)">
+                        <input type="hidden" id="staffEditId">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">แผนก</label>
+                            <select id="staffDept" class="form-select" required>
+                                <option value="MANAGEMENT">ผู้บริหาร / STAND BY</option>
+                                <option value="HIGH">ช่างเทคนิค (High)</option>
+                                <option value="LOW">ช่างเทคนิค (Low)</option>
+                                <option value="COOLING">เครื่องทำความเย็น</option>
+                                <option value="MAINTENANCE">ช่างซ่อมบำรุง / เชื่อม / ไฟฟ้า</option>
+                                <option value="BOILER">Hot oil & Boiler</option>
+                                <option value="STORE">สโตร์กลางฝ่ายวิศวกรรม</option>
+                                <option value="OFFICE">เจ้าหน้าที่ธุรการ / อนุรักษ์พลังงาน</option>
+                            </select>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-5 mb-3">
+                                <label class="form-label fw-bold">รหัสพนักงาน</label>
+                                <input type="text" id="staffEmpId" class="form-control" required placeholder="เช่น 959999">
+                            </div>
+                            <div class="col-md-7 mb-3">
+                                <label class="form-label fw-bold">ชื่อ - นามสกุล</label>
+                                <input type="text" id="staffName" class="form-control" required placeholder="เช่น นาย สมชาย ใจดี">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">ตำแหน่งหน้างาน</label>
+                            <input type="text" id="staffPosition" class="form-control" required placeholder="เช่น ช่างเทคนิคปฏิบัติการ">
+                        </div>
+                        <div class="row">
+                            <div class="col-md-7 mb-3">
+                                <label class="form-label fw-bold">กะ / เวลาปฏิบัติงาน</label>
+                                <input type="text" id="staffShift" class="form-control" required placeholder="เช่น กะ 1 (08.00-17.00 น.)">
+                            </div>
+                            <div class="col-md-5 mb-3">
+                                <label class="form-label fw-bold">วันหยุดเวร</label>
+                                <select id="staffDayOff" class="form-select" required>
+                                    <option value="วันจันทร์">วันจันทร์</option>
+                                    <option value="วันอังคาร">วันอังคาร</option>
+                                    <option value="วันพุธ">วันพุธ</option>
+                                    <option value="วันพฤหัสบดี">วันพฤหัสบดี</option>
+                                    <option value="วันศุกร์">วันศุกร์</option>
+                                    <option value="วันเสาร์">วันเสาร์</option>
+                                    <option value="วันอาทิตย์">วันอาทิตย์</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ยกเลิก</button>
+                            <button type="submit" class="btn btn-primary px-4">บันทึกข้อมูล</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Phone Modal -->
+    <div class="modal fade" id="phoneModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title fw-bold" id="phoneModalTitle"><i class="fa-solid fa-phone-plus me-2"></i>เพิ่มรายชื่อติดต่อภายใน</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="phoneForm" onsubmit="savePhone(event)">
+                        <input type="hidden" id="phoneEditId">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">หน่วยงาน / แผนก</label>
+                            <input type="text" id="phoneDept" class="form-control" required placeholder="เช่น ช่างเทคนิค (High)">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">ชื่อ - นามสกุล</label>
+                            <input type="text" id="phoneName" class="form-control" required placeholder="เช่น นาย สมชาย ใจดี">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">ตำแหน่ง</label>
+                            <input type="text" id="phonePosition" class="form-control" required placeholder="เช่น หัวหน้างาน">
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">เบอร์โทรศัพท์ติดต่อ</label>
+                                <input type="text" id="phoneNumber" class="form-control" required placeholder="เช่น 081-234-5678">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">รหัสเรียกขาน (Call Sign)</label>
+                                <input type="text" id="phoneCallSign" class="form-control" placeholder="เช่น Call Sign 445 หรือ -">
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ยกเลิก</button>
+                            <button type="submit" class="btn btn-success px-4">บันทึกข้อมูล</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast Notification -->
     <div class="toast-container">
         <div id="liveToast" class="toast align-items-center text-white bg-dark border-0" role="alert">
@@ -652,8 +627,8 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
-        // รายชื่อพนักงาน 65 ท่าน
-        let staffData = [
+        // ข้อมูลตั้งต้นพนักงาน 65 ท่าน
+        const defaultStaffData = [
             // 1. MANAGEMENT
             { id: "1", dept: "MANAGEMENT", empId: "944507", name: "นาย สาโรจน์ รอดปาน", position: "(ผู้ช่วยรองประธานฯ)", shift: "กะ 1 (08.00-17.00 น.)", dayOff: "วันอาทิตย์" },
             { id: "2", dept: "MANAGEMENT", empId: "944494", name: "นาย ชนะชัย พลไทยสงค์", position: "(ผู้จัดการฝ่าย Utility)", shift: "กะ 1 (08.00-17.00 น.)", dayOff: "วันเสาร์" },
@@ -736,6 +711,35 @@
             { id: "65", dept: "OFFICE", empId: "956444", name: "น.ส. ศลิษา เกตุสุวรรณ์", position: "เจ้าหน้าที่อนุรักษ์พลังงาน", shift: "กะ 1 (08.00-17.00 น.)", dayOff: "วันศุกร์" }
         ];
 
+        // ข้อมูลตั้งต้นสมุดโทรศัพท์
+        const defaultPhoneData = [
+            { id: "p1", dept: "บริหารวิศวกรรม", colorClass: "text-primary", name: "นายอิงครัตน์ ปิ่นรอด", position: "ผู้จัดการฝ่ายวิศวกรรม", phone: "065-684-0703", callSign: "Call Sign 942" },
+            { id: "p2", dept: "ช่างเทคนิค (High)", colorClass: "text-primary", name: "นายพรไชย มูลเพ็ญ", position: "หัวหน้าแผนก", phone: "099-681-5394", callSign: "Call Sign 44" },
+            { id: "p3", dept: "ช่างเทคนิค (High)", colorClass: "text-primary", name: "นายวีรพล อิ่มชื่น", position: "หัวหน้าแผนก", phone: "089-222-0632", callSign: "Call Sign 443" },
+            { id: "p4", dept: "ช่างเทคนิค (High)", colorClass: "text-primary", name: "นายศุภมงคล ชูนาคา", position: "หัวหน้างาน", phone: "064-010-8493", callSign: "Call Sign 444" },
+            { id: "p5", dept: "ช่างเทคนิค (Low)", colorClass: "text-info", name: "นายพีระพงษ์ จอดนอก", position: "หัวหน้าแผนก", phone: "086-353-1876", callSign: "Call Sign 435" },
+            { id: "p6", dept: "ช่างเทคนิค (Low)", colorClass: "text-info", name: "นายชวลิต ศรสุรินทร์", position: "หัวหน้าแผนก", phone: "097-984-5791", callSign: "Call Sign 438" },
+            { id: "p7", dept: "ช่างเทคนิค (Low)", colorClass: "text-info", name: "นายเกรียงศักดิ์ บุญศรี", position: "หัวหน้างาน", phone: "093-213-4442", callSign: "Call Sign 436" },
+            { id: "p8", dept: "ช่างเทคนิค (Low)", colorClass: "text-info", name: "นายศิริศักดิ์ กองทอง", position: "หัวหน้างาน", phone: "095-736-6244", callSign: "Call Sign 439" },
+            { id: "p9", dept: "เครื่องทำความเย็น", colorClass: "text-success", name: "นายพรชัย โพธิ์จักร", position: "หัวหน้าแผนก", phone: "085-945-8867", callSign: "Call Sign 45" },
+            { id: "p10", dept: "เครื่องทำความเย็น", colorClass: "text-success", name: "นายวุฒินันท์ พลอยวิลัย", position: "หัวหน้าแผนก", phone: "098-962-9197", callSign: "Call Sign 452" },
+            { id: "p11", dept: "เครื่องทำความเย็น", colorClass: "text-success", name: "นายไตรภพ เปรมพงษ์", position: "หัวหน้างาน", phone: "097-018-6364", callSign: "Call Sign 458" },
+            { id: "p12", dept: "ช่างซ่อมบำรุง", colorClass: "text-warning", name: "นายวันชัย จิตร์รักษ์", position: "หัวหน้างาน (เชื่อม)", phone: "097-947-7662", callSign: "Call Sign 460" },
+            { id: "p13", dept: "ช่างซ่อมบำรุง", colorClass: "text-warning", name: "นายสุวิทย์ จันทร์กลม", position: "หัวหน้าแผนก (ซ่อมบำรุง)", phone: "096-261-4804", callSign: "Call Sign 461" },
+            { id: "p14", dept: "Hot Oil & Boiler", colorClass: "text-danger", name: "นายปรุฬห์ แก้วพวง", position: "หัวหน้าแผนก", phone: "061-383-3304", callSign: "-" },
+            { id: "p15", dept: "Hot Oil & Boiler", colorClass: "text-danger", name: "นายสดใส บุญก่อน", position: "หัวหน้างาน", phone: "093-252-6376", callSign: "-" },
+            { id: "p16", dept: "Hot Oil & Boiler", colorClass: "text-danger", name: "นายขจร วงษ์สิงห์", position: "หัวหน้างาน", phone: "084-641-5316", callSign: "-" }
+        ];
+
+        // โหลดข้อมูลจาก localStorage (ถ้ามี) หรือใช้ข้อมูลตั้งต้น
+        let staffData = JSON.parse(localStorage.getItem("glb_staff_data")) || defaultStaffData;
+        let phoneData = JSON.parse(localStorage.getItem("glb_phone_data")) || defaultPhoneData;
+
+        function persistData() {
+            localStorage.setItem("glb_staff_data", JSON.stringify(staffData));
+            localStorage.setItem("glb_phone_data", JSON.stringify(phoneData));
+        }
+
         // รายการข่าวประชาสัมพันธ์
         let newsData = [
             { 
@@ -794,7 +798,6 @@
         let currentUser = null;
 
         document.addEventListener("DOMContentLoaded", () => {
-            // บังคับแสดงหน้าล็อกอินทันทีที่เปิดเว็บ
             openLoginModal();
         });
 
@@ -853,13 +856,11 @@
             const u = document.getElementById("loginUsername").value.trim().toLowerCase();
             const p = document.getElementById("loginPassword").value.trim();
             
-            // ตรวจสอบรหัสผ่านว่าต้องเป็น 1234 เท่านั้น
             if (p !== "1234") {
                 alert("รหัสผ่านไม่ถูกต้อง! กรุณากรอกรหัสผ่านใหม่อีกครั้ง");
                 return;
             }
 
-            // ตรวจสอบ Username
             if (u === "admin" || u === "ธุรการ" || u === "office") {
                 currentUser = { name: "เจ้าหน้าที่ธุรการ (Admin)", role: "admin" };
             } else if (u !== "") {
@@ -877,11 +878,11 @@
             const modal = bootstrap.Modal.getInstance(modalEl);
             if (modal) modal.hide();
 
-            // แสดงหน้าเว็บหลักเมื่อล็อกอินผ่าน
             document.getElementById("appMainContainer").style.display = "block";
             updateUserUI();
             renderNews();
             renderStaffTables();
+            renderPhones();
             showToast(`เข้าสู่ระบบในฐานะ ${currentUser.name} เรียบร้อยแล้ว`);
         }
 
@@ -927,6 +928,9 @@
             `).join('');
         }
 
+        // ==========================================
+        // จัดการข้อมูลบุคลากร (หน้าที่ 2)
+        // ==========================================
         function renderStaffTables() {
             const container = document.getElementById("staffTablesContainer");
             const search = document.getElementById("empSearchInput") ? document.getElementById("empSearchInput").value.toLowerCase() : "";
@@ -952,11 +956,15 @@
                         <td class="fw-semibold text-dark">${emp.name}</td>
                         <td>${emp.position}</td>
                         <td><span class="badge bg-danger px-3 py-2"><i class="fa-solid fa-calendar-xmark me-1"></i>${emp.dayOff}</span></td>
+                        <td class="text-center text-nowrap">
+                            <button class="btn btn-outline-warning btn-sm me-1" title="แก้ไข" onclick="editStaff('${emp.id}')"><i class="fa-solid fa-pen"></i></button>
+                            <button class="btn btn-outline-danger btn-sm" title="ลบ" onclick="deleteStaff('${emp.id}')"><i class="fa-solid fa-trash"></i></button>
+                        </td>
                     </tr>
                 `).join('');
 
                 if (deptStaff.length === 0) {
-                    rows = `<tr><td colspan="5" class="text-center text-muted py-3">ไม่พบรายชื่อพนักงาน</td></tr>`;
+                    rows = `<tr><td colspan="6" class="text-center text-muted py-3">ไม่พบรายชื่อพนักงาน</td></tr>`;
                 }
 
                 html += `
@@ -970,11 +978,12 @@
                                 <table class="table table-striped table-hover align-middle mb-0">
                                     <thead class="table-light">
                                         <tr>
-                                            <th style="width: 25%">กะ / เวลาปฏิบัติงาน</th>
-                                            <th style="width: 15%">รหัสพนักงาน</th>
-                                            <th style="width: 25%">ชื่อ - นามสกุล</th>
-                                            <th style="width: 20%">ตำแหน่งหน้างาน</th>
-                                            <th style="width: 15%">วันหยุดเวร</th>
+                                            <th style="width: 22%">กะ / เวลาปฏิบัติงาน</th>
+                                            <th style="width: 12%">รหัสพนักงาน</th>
+                                            <th style="width: 22%">ชื่อ - นามสกุล</th>
+                                            <th style="width: 19%">ตำแหน่งหน้างาน</th>
+                                            <th style="width: 13%">วันหยุดเวร</th>
+                                            <th class="text-center" style="width: 12%">จัดการ</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -990,11 +999,170 @@
             container.innerHTML = html;
         }
 
-        function filterPhones() {
-            const input = document.getElementById('phoneSearchInput').value.toLowerCase();
-            const rows = document.getElementById('phoneTable').getElementsByTagName('tr');
-            for (let i = 1; i < rows.length; i++) {
-                rows[i].style.display = rows[i].innerText.toLowerCase().includes(input) ? "" : "none";
+        function openStaffModal() {
+            document.getElementById("staffForm").reset();
+            document.getElementById("staffEditId").value = "";
+            document.getElementById("staffModalTitle").innerHTML = `<i class="fa-solid fa-user-plus me-2"></i>เพิ่มข้อมูลบุคลากร`;
+            new bootstrap.Modal(document.getElementById('staffModal')).show();
+        }
+
+        function editStaff(id) {
+            const emp = staffData.find(x => x.id === id);
+            if (!emp) return;
+            document.getElementById("staffEditId").value = emp.id;
+            document.getElementById("staffDept").value = emp.dept;
+            document.getElementById("staffEmpId").value = emp.empId;
+            document.getElementById("staffName").value = emp.name;
+            document.getElementById("staffPosition").value = emp.position;
+            document.getElementById("staffShift").value = emp.shift;
+            document.getElementById("staffDayOff").value = emp.dayOff;
+            document.getElementById("staffModalTitle").innerHTML = `<i class="fa-solid fa-user-pen me-2"></i>แก้ไขข้อมูลบุคลากร`;
+            new bootstrap.Modal(document.getElementById('staffModal')).show();
+        }
+
+        function saveStaff(e) {
+            e.preventDefault();
+            const editId = document.getElementById("staffEditId").value;
+            const record = {
+                id: editId || String(Date.now()),
+                dept: document.getElementById("staffDept").value,
+                empId: document.getElementById("staffEmpId").value.trim(),
+                name: document.getElementById("staffName").value.trim(),
+                position: document.getElementById("staffPosition").value.trim(),
+                shift: document.getElementById("staffShift").value.trim(),
+                dayOff: document.getElementById("staffDayOff").value
+            };
+
+            if (editId) {
+                const idx = staffData.findIndex(x => x.id === editId);
+                if (idx !== -1) staffData[idx] = record;
+                showToast(`แก้ไขข้อมูล ${record.name} เรียบร้อยแล้ว`);
+            } else {
+                staffData.push(record);
+                showToast(`เพิ่มข้อมูล ${record.name} เรียบร้อยแล้ว`);
+            }
+
+            persistData();
+            renderStaffTables();
+            bootstrap.Modal.getInstance(document.getElementById('staffModal')).hide();
+        }
+
+        function deleteStaff(id) {
+            const emp = staffData.find(x => x.id === id);
+            if (!emp) return;
+            if (confirm(`คุณต้องการลบข้อมูลบุคลากร "${emp.name}" (${emp.empId}) ใช่หรือไม่?`)) {
+                staffData = staffData.filter(x => x.id !== id);
+                persistData();
+                renderStaffTables();
+                showToast(`ลบข้อมูล ${emp.name} เรียบร้อยแล้ว`);
+            }
+        }
+
+        // ==========================================
+        // จัดการสมุดโทรศัพท์ติดต่อภายใน (หน้าที่ 4)
+        // ==========================================
+        function getDeptTextColor(deptName) {
+            if (deptName.includes("High") || deptName.includes("บริหาร")) return "text-primary";
+            if (deptName.includes("Low")) return "text-info";
+            if (deptName.includes("ความเย็น")) return "text-success";
+            if (deptName.includes("ซ่อมบำรุง")) return "text-warning";
+            if (deptName.includes("Boiler") || deptName.includes("Hot Oil")) return "text-danger";
+            return "text-secondary";
+        }
+
+        function renderPhones() {
+            const tbody = document.getElementById("phoneTableBody");
+            const filter = document.getElementById("phoneSearchInput") ? document.getElementById("phoneSearchInput").value.toLowerCase() : "";
+
+            const filtered = phoneData.filter(p =>
+                p.dept.toLowerCase().includes(filter) ||
+                p.name.toLowerCase().includes(filter) ||
+                p.position.toLowerCase().includes(filter) ||
+                p.phone.toLowerCase().includes(filter) ||
+                p.callSign.toLowerCase().includes(filter)
+            );
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-3">ไม่พบข้อมูลสมุดโทรศัพท์</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(p => {
+                const rawPhone = p.phone.replace(/[^0-9]/g, '');
+                const color = p.colorClass || getDeptTextColor(p.dept);
+                return `
+                    <tr>
+                        <td class="fw-bold ${color}">${p.dept}</td>
+                        <td>${p.name}</td>
+                        <td>${p.position}</td>
+                        <td>${p.phone}</td>
+                        <td><span class="badge bg-secondary fs-6">${p.callSign || '-'}</span></td>
+                        <td class="text-center text-nowrap">
+                            <button class="btn btn-outline-primary btn-sm me-1" title="คัดลอกเบอร์" onclick="copyToClipboard('${rawPhone}')"><i class="fa-solid fa-copy"></i></button>
+                            <button class="btn btn-outline-warning btn-sm me-1" title="แก้ไข" onclick="editPhone('${p.id}')"><i class="fa-solid fa-pen"></i></button>
+                            <button class="btn btn-outline-danger btn-sm" title="ลบ" onclick="deletePhone('${p.id}')"><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openPhoneModal() {
+            document.getElementById("phoneForm").reset();
+            document.getElementById("phoneEditId").value = "";
+            document.getElementById("phoneModalTitle").innerHTML = `<i class="fa-solid fa-phone-plus me-2"></i>เพิ่มรายชื่อติดต่อภายใน`;
+            new bootstrap.Modal(document.getElementById('phoneModal')).show();
+        }
+
+        function editPhone(id) {
+            const p = phoneData.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById("phoneEditId").value = p.id;
+            document.getElementById("phoneDept").value = p.dept;
+            document.getElementById("phoneName").value = p.name;
+            document.getElementById("phonePosition").value = p.position;
+            document.getElementById("phoneNumber").value = p.phone;
+            document.getElementById("phoneCallSign").value = p.callSign;
+            document.getElementById("phoneModalTitle").innerHTML = `<i class="fa-solid fa-pen-to-square me-2"></i>แก้ไขรายชื่อติดต่อภายใน`;
+            new bootstrap.Modal(document.getElementById('phoneModal')).show();
+        }
+
+        function savePhone(e) {
+            e.preventDefault();
+            const editId = document.getElementById("phoneEditId").value;
+            const deptVal = document.getElementById("phoneDept").value.trim();
+            const record = {
+                id: editId || ("p" + Date.now()),
+                dept: deptVal,
+                colorClass: getDeptTextColor(deptVal),
+                name: document.getElementById("phoneName").value.trim(),
+                position: document.getElementById("phonePosition").value.trim(),
+                phone: document.getElementById("phoneNumber").value.trim(),
+                callSign: document.getElementById("phoneCallSign").value.trim() || "-"
+            };
+
+            if (editId) {
+                const idx = phoneData.findIndex(x => x.id === editId);
+                if (idx !== -1) phoneData[idx] = record;
+                showToast(`แก้ไขเบอร์ติดต่อ ${record.name} เรียบร้อยแล้ว`);
+            } else {
+                phoneData.push(record);
+                showToast(`เพิ่มเบอร์ติดต่อ ${record.name} เรียบร้อยแล้ว`);
+            }
+
+            persistData();
+            renderPhones();
+            bootstrap.Modal.getInstance(document.getElementById('phoneModal')).hide();
+        }
+
+        function deletePhone(id) {
+            const p = phoneData.find(x => x.id === id);
+            if (!p) return;
+            if (confirm(`คุณต้องการลบรายชื่อติดต่อ "${p.name}" ใช่หรือไม่?`)) {
+                phoneData = phoneData.filter(x => x.id !== id);
+                persistData();
+                renderPhones();
+                showToast(`ลบรายชื่อ ${p.name} เรียบร้อยแล้ว`);
             }
         }
 
